@@ -1,3 +1,33 @@
+# AMD Mine UI
+
+This repository includes a Nim desktop launcher for the documented Team Red Miner
+0.10.21 command-line interface. It uses native Qt 6 widgets and supports a single
+pool or an offline benchmark. The miner itself is **not included**.
+
+On Linux, install Nim, a C++17 compiler, `pkg-config`, and the Qt 6 Widgets
+development package, then build and run:
+
+```sh
+nim cpp -d:release --passC:"$(pkg-config --cflags Qt6Widgets) -I$(pwd)/gui" --passL:"$(pkg-config --libs Qt6Widgets)" -o:amd-mine-ui gui/frontend.nim
+./amd-mine-ui
+```
+
+Select the Team Red Miner executable, an algorithm, and a compatible pool and
+wallet; mining starts only when you press Start. The miner must be installed
+separately, along with its GPU drivers and any algorithm-specific files. When an
+executable path is selected, the miner runs from its directory. The launcher
+does not save credentials; pool credentials are still visible in the miner's
+process arguments and may appear in its output. Use a pool password that is not
+a sensitive reusable secret.
+
+The interface does not configure dual mining, devices, advanced tuning, or
+algorithm-specific files. Use the miner's command line for these options. See
+[the algorithm assessment](doc/ALGORITHM_ASSESSMENT.md) for documented coin
+mappings, historical limitations, and Ergo dual-mining information. Run the
+launcher configuration tests with `nim c -r tests/test_config.nim`.
+
+The remaining documentation below describes the upstream miner.
+
 # teamredminer v0.10.21
 This is an optimized miner for AMD GPUs and Xilinx FPGAs created by todxx and kerney666.
 
