@@ -20,6 +20,12 @@ does not save credentials; pool credentials are still visible in the miner's
 process arguments and may appear in its output. Use a pool password that is not
 a sensitive reusable secret.
 
+Before starting, select your country or region and agree to the front-end terms
+and local-rules acknowledgment. The selection is not detected, verified, saved,
+or sent, and does not change the license terms by location or establish whether
+mining is lawful. The front-end-only terms are in
+[doc/FRONTEND_EULA.md](doc/FRONTEND_EULA.md) and are also available in the app.
+
 The interface does not configure dual mining, devices, advanced tuning, or
 algorithm-specific files. Use the miner's command line for these options. See
 [the algorithm assessment](doc/ALGORITHM_ASSESSMENT.md) for documented coin
